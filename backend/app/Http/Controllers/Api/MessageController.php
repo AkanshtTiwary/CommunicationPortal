@@ -58,23 +58,39 @@ class MessageController extends Controller
     /**
      * Get messages in a conversation with a specific user.
      */
-    public function messages(Request $request, $userId): JsonResponse
+    public function messages(Request $request, $conversationId): JsonResponse
     {
         $myId = $request->user()->id;
 
-        $messages = Message::where(function ($q) use ($myId, $userId) {
-                $q->where('sender_id', $myId)->where('receiver_id', $userId);
+        $parts = explode('-', $conversationId);
+        $otherUserId = $parts[0];
+        $studentId = count($parts) > 1 ? $parts[1] : 0;
+
+        $messages = Message::where(function ($q) use ($myId, $otherUserId) {
+                $q->where(function ($q2) use ($myId, $otherUserId) {
+                    $q2->where('sender_id', $myId)->where('receiver_id', $otherUserId);
+                })
+                ->orWhere(function ($q2) use ($myId, $otherUserId) {
+                    $q2->where('sender_id', $otherUserId)->where('receiver_id', $myId);
+                });
             })
-            ->orWhere(function ($q) use ($myId, $userId) {
-                $q->where('sender_id', $userId)->where('receiver_id', $myId);
+            ->when($studentId > 0, function ($q) use ($studentId) {
+                return $q->where('student_id', $studentId);
+            }, function ($q) {
+                return $q->whereNull('student_id');
             })
             ->with(['sender:id,name', 'receiver:id,name', 'student:id,name'])
             ->orderBy('created_at', 'asc')
             ->get();
 
         // Mark messages from the other user as read
-        Message::where('sender_id', $userId)
+        Message::where('sender_id', $otherUserId)
             ->where('receiver_id', $myId)
+            ->when($studentId > 0, function ($q) use ($studentId) {
+                return $q->where('student_id', $studentId);
+            }, function ($q) {
+                return $q->whereNull('student_id');
+            })
             ->where('is_read', false)
             ->update(['is_read' => true]);
 
