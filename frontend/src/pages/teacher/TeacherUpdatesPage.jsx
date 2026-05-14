@@ -128,7 +128,11 @@ function CreateUpdateModal({ isOpen, onClose }) {
 
   const onSubmit = (data) => {
     const fd = new FormData();
-    Object.entries(data).forEach(([k, v]) => { if (v !== undefined && v !== null && v !== '') fd.append(k, v); });
+    Object.entries(data).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') {
+        fd.append(k, typeof v === 'boolean' ? (v ? 1 : 0) : v);
+      }
+    });
     if (file) fd.append('attachment', file);
     createMut.mutate(fd);
   };

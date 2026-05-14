@@ -8,8 +8,7 @@ export const getDashboard = async () => {
 
 // Users
 export const getUsers = async (params = {}) => {
-  const response = await api.get('/admin/users', { params });
-  // Also try /users for non-admin roles
+  const response = await api.get('/users', { params });
   return response.data;
 };
 
