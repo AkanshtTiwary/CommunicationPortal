@@ -30,7 +30,7 @@ export default function TeacherDashboard() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-up">
       <div>
         <h1 className="text-2xl font-bold text-surface-900">Teacher Dashboard</h1>
         <p className="text-surface-500 mt-1">Your students and recent activity</p>
@@ -40,8 +40,8 @@ export default function TeacherDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {isLoading
           ? Array.from({ length: 4 }).map((_, i) => <StatCardSkeleton key={i} />)
-          : statCards.map((c) => (
-            <Card key={c.label} hover>
+          : statCards.map((c, index) => (
+            <Card key={c.label} hover className={`animate-fade-up stagger-${index + 1}`}>
               <Card.Body className="flex items-center gap-4">
                 <div className={`w-12 h-12 rounded-xl ${c.color} flex items-center justify-center flex-shrink-0`}>
                   <c.icon className="w-6 h-6 text-white" />
@@ -58,7 +58,7 @@ export default function TeacherDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* My Students */}
-        <Card>
+        <Card className="animate-fade-up stagger-3">
           <Card.Header className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">My Students</h2>
             <span className="text-xs text-surface-400">{students.length} students</span>
@@ -88,7 +88,7 @@ export default function TeacherDashboard() {
         </Card>
 
         {/* Recent Updates */}
-        <Card>
+        <Card className="animate-fade-up stagger-4">
           <Card.Header className="flex items-center justify-between">
             <h2 className="text-lg font-semibold">Recent Updates</h2>
             <Link to="/teacher/updates" className="text-xs text-primary-600 hover:text-primary-700 font-medium">View all →</Link>

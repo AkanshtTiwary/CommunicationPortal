@@ -51,8 +51,8 @@ export default function Sidebar({ isOpen, onClose }) {
       {/* Sidebar */}
       <aside
         className={`
-          fixed top-0 left-0 z-50 h-screen w-64 bg-surface-900 text-white
-          flex flex-col transition-transform duration-300 ease-in-out
+          fixed top-0 left-0 z-50 h-screen w-64 bg-primary-900/95 backdrop-blur-xl text-white
+          flex flex-col transition-transform duration-300 ease-in-out border-r border-primary-800/50
           lg:translate-x-0 lg:static lg:z-auto
           ${isOpen ? 'translate-x-0' : '-translate-x-full'}
         `}
@@ -80,14 +80,14 @@ export default function Sidebar({ isOpen, onClose }) {
               onClick={onClose}
               className={({ isActive }) => `
                 flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
-                transition-all duration-200
+                transition-all duration-200 hover-scale group
                 ${isActive
-                  ? 'bg-primary-600 text-white shadow-lg shadow-primary-600/30'
+                  ? 'bg-primary-600 text-white shadow-[0_4px_12px_rgba(0,0,0,0.15)]'
                   : 'text-surface-300 hover:text-white hover:bg-surface-800'
                 }
               `}
             >
-              <link.icon className="w-5 h-5 flex-shrink-0" />
+              <link.icon className="w-5 h-5 flex-shrink-0 icon-hover-bounce" />
               {link.label}
             </NavLink>
           ))}

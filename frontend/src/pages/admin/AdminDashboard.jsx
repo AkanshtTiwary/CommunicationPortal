@@ -31,7 +31,7 @@ export default function AdminDashboard() {
   ];
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-6 animate-fade-up">
       <div>
         <h1 className="text-2xl font-bold text-surface-900">Admin Dashboard</h1>
         <p className="text-surface-500 mt-1">System overview and recent activity</p>
@@ -41,8 +41,8 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {isLoading
           ? Array.from({ length: 6 }).map((_, i) => <StatCardSkeleton key={i} />)
-          : statCards.map((card) => (
-              <Card key={card.label} hover>
+          : statCards.map((card, index) => (
+              <Card key={card.label} hover className={`animate-fade-up stagger-${(index % 6) + 1}`}>
                 <Card.Body className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-xl ${card.color} flex items-center justify-center flex-shrink-0`}>
                     <card.icon className="w-6 h-6 text-white" />
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
       </div>
 
       {/* Recent updates */}
-      <Card>
+      <Card className="animate-fade-up stagger-5">
         <Card.Header>
           <div className="flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-surface-400" />

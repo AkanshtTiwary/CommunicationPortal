@@ -2,10 +2,10 @@ import React from 'react';
 import { Loader2 } from 'lucide-react';
 
 const variants = {
-  primary: 'bg-primary-600 text-white hover:bg-primary-700 shadow-sm shadow-primary-600/20',
-  secondary: 'bg-surface-100 text-surface-700 hover:bg-surface-200',
-  danger: 'bg-danger-600 text-white hover:bg-danger-700',
-  ghost: 'text-surface-600 hover:bg-surface-100',
+  primary: 'bg-primary-600 text-white hover:bg-primary-500 active:scale-[0.98] hover:scale-[1.02] transition-all duration-200 shadow-[0_4px_14px_0_rgba(99,102,241,0.39)] hover:shadow-[0_6px_20px_rgba(99,102,241,0.23)]',
+  secondary: 'border border-surface-200 bg-white/50 backdrop-blur-md text-surface-900 hover:bg-white/80 active:scale-[0.98] transition-all duration-200 shadow-sm',
+  danger: 'bg-danger-500 text-white hover:bg-danger-400 active:scale-[0.98] hover:scale-[1.02] transition-all duration-200 shadow-[0_4px_14px_0_rgba(239,68,68,0.39)]',
+  ghost: 'text-primary-600 bg-transparent hover:bg-primary-50 active:scale-[0.98] transition-all duration-200',
 };
 
 const sizes = {

@@ -35,14 +35,14 @@ export default function Modal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-black/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-surface-900/40 backdrop-blur-md animate-fade-in"
         onClick={onClose}
       />
 
       {/* Modal */}
       <div
         className={`
-          relative bg-white rounded-2xl shadow-2xl w-full animate-fade-in
+          relative bg-white rounded-2xl shadow-2xl w-full animate-fade-up
           max-h-[90vh] overflow-y-auto
           ${sizeClasses[size] || sizeClasses.md}
         `}

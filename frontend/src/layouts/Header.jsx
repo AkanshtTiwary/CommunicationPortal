@@ -67,7 +67,7 @@ export default function Header({ onMenuClick }) {
   const notifications = notifData?.notifications || [];
 
   return (
-    <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-surface-200">
+    <header className="sticky top-0 z-30 bg-white/40 backdrop-blur-2xl border-b border-white/40">
       <div className="flex items-center justify-between px-4 lg:px-6 py-3">
         {/* Left: Menu button (mobile) */}
         <button
