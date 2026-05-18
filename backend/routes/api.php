@@ -45,6 +45,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/students', [StudentController::class, 'store']);
         Route::post('/students/{student}/assign-parent', [StudentController::class, 'assignParent']);
         Route::post('/students/{student}/assign-teacher', [StudentController::class, 'assignTeacher']);
+        
+        // Activity Logs
+        Route::get('/activity-logs', [\App\Http\Controllers\Api\Admin\ActivityLogController::class, 'index']);
     });
 
     // Updates (teacher posts, parent views)

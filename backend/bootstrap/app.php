@@ -26,6 +26,11 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Configure Sanctum stateful domains for SPA authentication
         $middleware->statefulApi();
+
+        // Add LogActivity to API middleware group
+        $middleware->api(append: [
+            \App\Http\Middleware\LogActivity::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
